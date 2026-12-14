@@ -1,0 +1,8 @@
+[package]
+name = "red4-lzx"
+version = "0.1.0"
+edition.workspace = true
+repository.workspace = true
+description = "XMemCompress-compatible LZX codec (bit-exact encoder, framed decoder)"
+
+[dependencies]

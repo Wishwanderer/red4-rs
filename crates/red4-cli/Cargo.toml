@@ -1,0 +1,13 @@
+[package]
+name = "red4-cli"
+version = "0.1.0"
+edition.workspace = true
+repository.workspace = true
+description = "Command line front end for the red4 precompressor"
+
+[[bin]]
+name = "red4"
+path = "src/main.rs"
+
+[dependencies]
+red4 = { path = "../red4" }

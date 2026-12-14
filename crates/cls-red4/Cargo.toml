@@ -1,0 +1,12 @@
+[package]
+name = "cls-red4"
+version = "0.1.0"
+edition.workspace = true
+repository.workspace = true
+description = "FreeArc CLS plugin (ClsMain) for the red4 precompressor; drop-in for cls-red4.dll"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+red4 = { path = "../red4" }

@@ -1,0 +1,9 @@
+[package]
+name = "red4"
+version = "0.1.0"
+edition.workspace = true
+repository.workspace = true
+description = "Precompressor for RDLX (XMem LZX) containers, compatible with cls-red4"
+
+[dependencies]
+red4-lzx = { path = "../lzx" }
