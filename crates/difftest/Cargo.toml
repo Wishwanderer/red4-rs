@@ -1,0 +1,11 @@
+[package]
+name = "red4-difftest"
+version = "0.1.0"
+edition.workspace = true
+repository.workspace = true
+publish = false
+description = "Differential tests of the Rust port against the original DLL via red4-oracle"
+
+[dependencies]
+red4-lzx = { path = "../lzx" }
+red4 = { path = "../red4" }

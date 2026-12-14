@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - run: cargo test --release --workspace
+      - run: cargo clippy --release --workspace
+
+  plugin:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: i686-pc-windows-msvc
+      - run: cargo build --release -p cls-red4 -p red4-cli --target i686-pc-windows-msvc
+      - run: |
+          mkdir dist
+          copy target\i686-pc-windows-msvc\release\cls_red4.dll dist\cls-red4.dll
+          copy target\i686-pc-windows-msvc\release\red4.exe dist\red4.exe
+        shell: cmd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cls-red4-i686
+          path: dist

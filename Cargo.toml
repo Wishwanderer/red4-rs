@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2021"
+repository = "https://github.com/Wishwanderer/red4-rs"
+
+[profile.release]
+opt-level = 3
+debug = 1

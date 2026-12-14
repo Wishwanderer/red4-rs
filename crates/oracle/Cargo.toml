@@ -1,0 +1,9 @@
+[package]
+name = "red4-oracle"
+version = "0.1.0"
+edition.workspace = true
+repository.workspace = true
+publish = false
+description = "Differential-testing harness: drives the original 32-bit cls-red4.dll (not distributed). Windows i686 only."
+
+[dependencies]

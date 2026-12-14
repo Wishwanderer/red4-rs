@@ -1,0 +1,3 @@
+# Link the MSVC runtime statically so cls-red4.dll is a self-contained drop-in, like the original.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]
