@@ -1,0 +1,2 @@
+# Golden vectors are byte-exact; never convert line endings.
+testdata/** binary
